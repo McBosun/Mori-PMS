@@ -45,3 +45,11 @@ Open the site in Safari (iPad) or Chrome (Android), then **Add to Home Screen** 
 A web page can't send raw data to a printer on its own. Two ways to connect one:
 1. **Print dialog:** use printers that support AirPrint (iPad) or Mopria / IPP (Android) on the hotel Wi-Fi. The **Print** buttons open the tablet's print dialog.
 2. **Automatic printing:** for thermal LAN printers (ESC/POS on port 9100), run a small print agent on an always-on PC or Raspberry Pi that listens for new tickets and prints them to the Kitchen, Bar and receipt printers.
+
+## Many organisations on one system
+
+Each hospitality organisation signs in with its own **organisation code**, then picks their name and enters a 4-digit PIN. Every record (staff, menu, rooms, orders, tickets, settings, audit trail, order numbers, business date) belongs to one organisation, and the database only shows a signed-in user their own organisation's data. A suspended organisation cannot sign in or save anything.
+
+The **Platform Admin** (code `platform`) sees an **Organisations** tab to create an organisation with its first Super Admin, suspend or reactivate it, reset its admin PIN, and see staff counts, 30-day order counts and last sign-in. The Platform Admin cannot read any organisation's orders.
+
+New organisations start with an empty menu and no rooms; their Super Admin sets these up under Settings.
