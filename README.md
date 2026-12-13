@@ -53,3 +53,10 @@ Each hospitality organisation signs in with its own **organisation code**, then 
 The **Platform Admin** (code `platform`) sees an **Organisations** tab to create an organisation with its first Super Admin, suspend or reactivate it, reset its admin PIN, and see staff counts, 30-day order counts and last sign-in. The Platform Admin cannot read any organisation's orders.
 
 New organisations start with an empty menu and no rooms; their Super Admin sets these up under Settings.
+
+## Closing, voiding, tables and stock
+
+- **Double verification:** tapping Cash, POS or Transfer opens a confirmation showing the order and total. Voiding needs the voider's own 4-digit PIN (checked by the server, which also refuses a void without a fresh PIN check). Settings, Printing & routing can also ask for the PIN when closing a sale.
+- **Printing:** every closed sale prints a receipt and every void prints a void slip (with the voider, reason and "items returned to stock"), after the server accepts the change.
+- **Stock:** selling takes items out of stock; voiding an order puts every item back. The Stock tab lists every movement.
+- **Tables:** 100 tables by default (Restaurant 1-40, Bar 41-70, Hotel 71-100), editable under Settings, Tables. Waiters choose a table, an occupied room (room service) or Takeaway; choosing a table that already has an open order adds to that order.
