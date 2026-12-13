@@ -6,20 +6,42 @@ Hotel & Hospitality Management System: point of sale, kitchen and bar order rout
 
 - **POS**: waiters take orders by table; cashiers close sales; Manager and Super Admin can void.
 - **Orders**: each order splits into a Kitchen ticket and a Bar ticket; departments mark orders Preparing, Ready and Served; tickets and receipts can be printed.
-- **Stock**: live stock levels deducted per order, reorder alerts, receiving stock.
-- **Front desk**: room check-in and check-out, occupancy chart.
-- **Revenue and Reports**: daily, monthly and yearly sales reports, downloadable as CSV or a printable report.
-- **GDS**: flight and vehicle bookings with commission.
-- **Business day**: business date, backdated closing of unclosed orders.
-- **Settings**: menu and prices, rooms by type, GDS rates, printing and routing.
-- **Staff & admin**: register and remove Super Admin, Admin, Manager, Accountant, Supervisor, Cashier, Waiter/Waitress, Receptionist, Kitchen and Bar users (4-digit PIN sign-in).
+- **Stock**, **Front desk** (check-in/out, occupancy chart), **Revenue and Reports** (daily, monthly, yearly, CSV and printable download), **GDS** bookings with commission, **Business day** (business date, backdated closing), **Settings**, **Staff & admin**.
 
-## Run it
+## How it works
 
-It is a single static file. Open `index.html` in a browser, or host the repository with GitHub Pages (Settings, Pages, deploy from the `main` branch).
+A single static page (`index.html`) talks to a Supabase project:
 
-Demo sign-ins (change these before real use): Super Admin 1234, Manager 1111, Cashier 2222, Waiter 3333, Accountant 4444, Supervisor 5555.
+- **Sign-in:** staff tap their name and enter a 4-digit PIN. The `pin-login` edge function checks the PIN (stored hashed, locks a user for 5 minutes after 5 wrong tries) and returns a normal Supabase session.
+- **Shared data:** orders, tickets and settings live in the `docs` table and sync live across tablets with Supabase Realtime. Order numbers come from a database sequence, so they never repeat.
+- **Access rules:** the database only answers signed-in staff. Kitchen, Bar, Waiter and Cashier accounts cannot change settings.
+- **Staff:** created, removed and PIN-reset through database functions that check the caller's role.
+- **Enforced in the database:** only Cashier, Manager and Super Admin can close a sale; only Manager and Super Admin can void (a reason is required); only a Super Admin can close an order on an earlier date or change the business date; closed and voided orders can't be edited; staff can't record orders under someone else's name.
+- **Audit trail:** orders created, closed, voided and backdated, price and stock changes, room and business-date changes, staff changes and sign-ins are logged automatically. The log is append-only and visible to Super Admin, Admin, Manager and Accountant under **Audit trail**.
 
-## Storage
+## Set up
 
-Data is kept in the browser (`localStorage`) on each device. When the app runs inside Claude as a published artifact with its shared database enabled, orders, tickets and settings sync across tablets. Hosted on its own (for example GitHub Pages), each device keeps its own separate data, so a waiter's tablet will not send orders to the kitchen tablet. For multi-device use outside Claude, replace the storage layer with a backend of your choice.
+1. Host the repository with GitHub Pages (Settings, Pages, deploy from `main`).
+2. In Supabase, Authentication, Sign In / Providers, turn **off** "Allow new users to sign up".
+3. First sign-in: **Super Admin**, PIN **1234**. Change it straight away under Staff & admin.
+4. Register staff under Staff & admin. Kitchen, Bar and Reception tablets stay signed in; waiter and cashier tablets sign out after 2 minutes of no touch.
+
+`supabase/` holds the edge function source and a schema outline.
+
+## Limits
+
+Orders can't be sent while a tablet is offline (it tells the waiter to retry). 
+
+## Payments, dates and printing
+
+- **Closing a sale:** the cashier taps **Cash**, **POS** or **Transfer**.
+- **Business date:** rolls over by itself at midnight Lagos time (Super Admin can change the start hour or switch to manual under Business day). Requires `supabase/migrations/003_auto_business_date.sql`.
+- **Printouts:** tickets and receipts carry the business name, address and phone set under Settings, Printing & routing.
+
+### Tablets
+Open the site in Safari (iPad) or Chrome (Android), then **Add to Home Screen** so it opens full screen. Keep Kitchen and Bar tablets plugged in; they stay awake and signed in. Use Guided Access (iPad) or screen pinning (Android) to lock a tablet to the app.
+
+### Network printers
+A web page can't send raw data to a printer on its own. Two ways to connect one:
+1. **Print dialog:** use printers that support AirPrint (iPad) or Mopria / IPP (Android) on the hotel Wi-Fi. The **Print** buttons open the tablet's print dialog.
+2. **Automatic printing:** for thermal LAN printers (ESC/POS on port 9100), run a small print agent on an always-on PC or Raspberry Pi that listens for new tickets and prints them to the Kitchen, Bar and receipt printers.
