@@ -60,3 +60,11 @@ New organisations start with an empty menu and no rooms; their Super Admin sets 
 - **Printing:** every closed sale prints a receipt and every void prints a void slip (with the voider, reason and "items returned to stock"), after the server accepts the change.
 - **Stock:** selling takes items out of stock; voiding an order puts every item back. The Stock tab lists every movement.
 - **Tables:** 100 tables by default (Restaurant 1-40, Bar 41-70, Hotel 71-100), editable under Settings, Tables. Waiters choose a table, an occupied room (room service) or Takeaway; choosing a table that already has an open order adds to that order.
+
+## Tables tab, discounts and complimentary orders
+
+- **Tables tab** (Super Admin, Admin, Manager, Supervisor, Cashier): every table by department (Restaurant, Bar, Hotel), the complimentary tables, room service and takeaway orders. Tap a table to see its order, print the bill and close it.
+- **Who does what:** only a Manager, Cashier or Super Admin can close sales. Only a Supervisor, Manager or Super Admin can give a discount (PIN required); a Cashier can never discount. Only a Manager or Super Admin can make an existing order complimentary (PIN required).
+- **Complimentary tables:** Super Admin, Manager, Important guest and Supervisor. Only a Supervisor, Manager or Super Admin can open an order on one, and it is automatically 100% discounted. A Cashier can close it as complimentary (no charge), but cannot create a complimentary order.
+- **Checks in the database:** the amount to pay must equal the total less the approved discount, items cannot be removed from a sent order, and a cashier cannot change items or amounts while closing.
+- **Reports:** discounts given, complimentary orders and their value, and complimentary orders by beneficiary.
