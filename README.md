@@ -68,3 +68,13 @@ New organisations start with an empty menu and no rooms; their Super Admin sets 
 - **Complimentary tables:** Super Admin, Manager, Important guest and Supervisor. Only a Supervisor, Manager or Super Admin can open an order on one, and it is automatically 100% discounted. A Cashier can close it as complimentary (no charge), but cannot create a complimentary order.
 - **Checks in the database:** the amount to pay must equal the total less the approved discount, items cannot be removed from a sent order, and a cashier cannot change items or amounts while closing.
 - **Reports:** discounts given, complimentary orders and their value, and complimentary orders by beneficiary.
+
+## Installing as an app
+- **From the browser:** open the site, then tap **Install the Mori-PMS app** on the sign-in screen (Chrome and Android), or Share then Add to Home Screen (iPad). `sw.js` lets the app open without a connection; orders still need the internet.
+- **As a native app:** see `mobile/README.md` for building an Android APK or an iOS app from the same code.
+
+## Organisation logo, receipts and reports
+Each organisation uploads its logo under Settings, Business logo. It prints at the top of receipts, bills and void slips, and appears on reports. Downloaded reports are laid out as an A4 letterhead: organisation logo, name, address and phone, the Mori-PMS logo, a faded watermark, key figures, tables with totals, and signature lines.
+
+## Deleting an organisation
+The Platform Admin can delete an organisation only after suspending it, by typing its code. This permanently removes its staff, data and audit trail.
