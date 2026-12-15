@@ -78,3 +78,21 @@ Each organisation uploads its logo under Settings, Business logo. It prints at t
 
 ## Deleting an organisation
 The Platform Admin can delete an organisation only after suspending it, by typing its code. This permanently removes its staff, data and audit trail.
+
+## Offline orders and the price check
+- **Offline queue:** if a tablet loses its connection, waiters can keep taking orders. They are saved on the tablet (labelled OFF-1, OFF-2 and so on, with a "Waiting to send" tag and a banner) and send automatically, in order, when the connection returns, receiving their real order numbers then. Items added to an existing order while offline are added once the connection returns. Closing, voiding, discounts and PIN checks need a connection. Waiter tablets don't sign themselves out while offline, but signing in needs the internet, so keep tablets signed in during an outage and don't refresh the page. Kitchen and Bar screens only see an offline order after it has sent, so hand-carry the printed slip if the connection is down.
+- **Price check:** the database refuses any order line whose quantity isn't a whole number or whose price doesn't match the current menu (open orders keep the price they were sent at).
+
+## Hotel front desk: room sales and room status
+- **Room status:** every room is Vacant, Occupied, Under cleaning or Maintenance, colour-coded on the Front desk board. Only a vacant room can be sold; the database refuses a check-in to any other room.
+- **Check-out is the sale:** a receptionist taps Cash, POS or Transfer (or Complimentary for an approved complimentary stay), confirms, and a receipt prints. The room then goes **Under cleaning** automatically. Room revenue is recorded on the day of check-out.
+- **Who can do what:** Receptionist, Supervisor, Manager and Super Admin check guests in; Receptionist, Manager and Super Admin close room sales; Supervisor, Manager and Super Admin give discounts (PIN required); Manager and Super Admin make a stay complimentary, shorten a stay or cancel a check-in (PIN required). A Receptionist, Supervisor, Manager, Admin or Super Admin resets a room from cleaning to vacant or puts it under maintenance and back in service.
+- **Checks in the database:** the room rate and the stay total are checked against the room's rate, the amount to pay must equal the total less the approved discount, a room cannot have two guests, and closed stays cannot change.
+- **Audit and reports:** check-ins, check-outs, discounts, complimentary stays, cancellations and every room-status change are logged; reports include room sales, discounts and complimentary stays.
+- Register receptionists under Staff & admin with the role **Receptionist**.
+
+## Room charges
+- **Charge to room:** in the Tables tab, a Manager, Cashier or Super Admin can close an order with **Charge to a room**, choosing a checked-in guest. It prints a slip for the guest to sign and is added to the guest's bill. Charges cannot go to a guest who has checked out or to a complimentary stay.
+- **Guest bill:** the Front desk room panel and the in-house list show the room amount, the room charges and the total due. **Print bill** lists every charge.
+- **Check-out:** the guest pays the room plus all charges in one payment (Cash, POS or Transfer); the receipt lists everything. The database checks the charges and the total to pay, a stay with charges cannot be cancelled, and a complimentary stay cannot carry charges.
+- **Reports:** food and drink sold to a room count as sales on the day they are charged, and room revenue counts on the day of check-out. The Payments table counts money actually received (a room charge is received at check-out), and a new "Charged to rooms" table lists every charge.
